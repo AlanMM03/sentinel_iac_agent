@@ -199,5 +199,5 @@ def calculate_risk_score(critical_count: int, high_count: int, medium_count: int
 
 
 if __name__ == "__main__":
-    # Ejecuta el servidor usando transporte estándar stdio (ideal para subprocesos locales)
+    # Ejecuta el servidor usando transporte estándar stdio
     mcp.run(transport="stdio")
