@@ -20,7 +20,7 @@ load_dotenv()
 
 SKILL_PATH = Path(__file__).resolve().parent.parent / "skills" / "secops_audit.md"
 MCP_SERVER_PATH = Path(__file__).resolve().parent.parent / "mcp_server" / "server.py"
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 
 def _load_skill_instructions() -> str:
