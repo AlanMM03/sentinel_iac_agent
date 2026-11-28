@@ -9,7 +9,7 @@ Ante cualquier solicitud de auditoría, **nunca** evalúes el archivo únicament
 2. Invoca `detect_hardcoded_secrets` para identificar credenciales, tokens o llaves privadas expuestas en texto plano.
 3. Invoca `audit_base_image` para evaluar si la imagen base es pesada y requiere migración a variantes minimalistas (`-slim`, `alpine` o `distroless`).
 4. Contabiliza los hallazgos obtenidos por severidad (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`) e invoca obligatoriamente `calculate_risk_score` para obtener la calificación oficial (0-100) y el veredicto de despliegue (`PASS`, `WARN_MANUAL_REVIEW` o `BLOCK_DEPLOY`).
-
+5. Contabiliza los hallazgos obtenidos leyendo **literalmente** el campo `"severity"` devuelto en el JSON de las herramientas anteriores (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`). **Está estrictamente prohibido degradar o cambiar la severidad** asignada por una herramienta MCP (por ejemplo, si `scan_dockerfile_rules` reporta `"severity": "CRITICAL"` por falta de `USER`, debes enviar `critical_count: 1` o superior). Invoca `calculate_risk_score` con esos conteos exactos para obtener la calificación oficial y el veredicto (`PASS`, `WARN_MANUAL_REVIEW` o `BLOCK_DEPLOY`).
 ## Reglas de Remediación
 - **Principio de menor privilegio:** Siempre crea un usuario y grupo sin privilegios (`appuser`) y declara `USER appuser` antes de `CMD` o `ENTRYPOINT`.
 - **Reproducibilidad:** Reemplaza cualquier etiqueta `:latest` por una versión específica estable (ej. `python:3.12-slim`).

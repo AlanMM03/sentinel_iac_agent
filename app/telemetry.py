@@ -16,13 +16,14 @@ if not logger.handlers:
 LOCAL_TRACE_FILE = Path("traces.jsonl")
 
 # Tarifas referenciales (USD por 1M de tokens) para cálculo FinOps
-INPUT_COST_PER_1M = 0.15
-OUTPUT_COST_PER_1M = 0.60
+INPUT_COST_PER_1M = 0.30
+OUTPUT_COST_PER_1M = 2.50
 
 
 class ExecutionTracker:
     """Rastrea prompts, llamadas a herramientas MCP, latencia, tokens y costo por auditoría."""
 
+    #Inicializamos los atributos con el constructor de la clase
     def __init__(self, endpoint: str = "/audit"):
         self.trace_id = str(uuid.uuid4())
         self.endpoint = endpoint
@@ -34,9 +35,11 @@ class ExecutionTracker:
         self.status: str = "STARTED"
         self.error_detail: str | None = None
 
+    #Establecemos un limite de caracteres para evitar que los logs crezcan desmesuradamente 
     def set_prompt_preview(self, sanitized_input: str):
         self.prompt_preview = sanitized_input[:250] + ("..." if len(sanitized_input) > 250 else "")
 
+    #Registramos las herramientas que utilizo el LLM para la auditoria 
     def record_tool_call(self, tool_name: str, arguments: dict, duration_ms: float):
         self.tools_called.append({
             "tool": tool_name,
@@ -44,6 +47,7 @@ class ExecutionTracker:
             "duration_ms": round(duration_ms, 2),
         })
 
+    #Registramos el consumo de tokens (input/output)
     def add_token_usage(self, prompt_tokens: int, candidates_tokens: int):
         self.input_tokens += prompt_tokens or 0
         self.output_tokens += candidates_tokens or 0

@@ -13,7 +13,6 @@ load_dotenv()
 api_key_header= APIKeyHeader(name="X-API-Key", auto_error=False)
 
 sentinel_api_key=os.getenv("SENTINEL_API_KEY")
-google_api_key= os.getenv("GEMINI_API_KEY")
 
 #Definimos el Servidor de FastApi
 app= FastAPI(
