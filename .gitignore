@@ -3,5 +3,4 @@
 .vscode/
 __pycache__/
 traces.jsonl
-evals/
 *.pyc
